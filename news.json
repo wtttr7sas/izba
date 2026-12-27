@@ -1,0 +1,13 @@
+{
+ "format": 1,
+ "latest": {
+  "version": "0.19.0",
+  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.19.0",
+  "size": 80,
+  "text": {
+   "ar": "لبس جديد للعامل، وتنبيه داخل اللعبة إذا نزلت نسخة جديدة، وعروض توصلك بدون تحديث.",
+   "en": "New clothes for the shepherd, a notice when there is a newer version, and events that arrive without an update."
+  }
+ },
+ "events": []
+}

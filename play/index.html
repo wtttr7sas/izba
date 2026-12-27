@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>العزبة</title>
+<meta name="claude:search" content="A playable 3D desert farm game, first development phase. The player walks a farmer in a white thobe and red shemagh around a fenced Najdi mud-brick farm with date palms, opens gates and doors, and lights lanterns. Works with touch or keyboard, in English and Arabic.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#c98a52;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:18px;color:#fff6e6;font:600 17px/1.4 system-ui,sans-serif;text-align:center;
+background:linear-gradient(#2f6194 0,#cfae86 52%,#d79a5c 52.2%,#9c5a2c 100%)}
+#load h1{font-size:40px;line-height:1.05;margin:0;text-shadow:0 2px 12px #3a1c0a88}
+#bar{width:min(300px,70vw);height:10px;border-radius:9px;background:#3a1c0a66;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#ffe2a8}
+#shot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;background:#0d0804e6;color:#fff6e6;font:600 17px/1.4 system-ui,sans-serif;text-align:center;touch-action:auto}
+#shot img{max-width:100%;min-height:0;max-height:calc(100% - 120px);border:5px solid #f6efe2;border-radius:3px;box-sizing:border-box;touch-action:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#shot nav{display:flex;gap:10px}
+#shot nav>*{font:inherit;color:#fff6e6;background:#5a3820;border:0;border-radius:11px;padding:11px 22px;text-decoration:none}
+#say{max-width:32em;padding:0 20px;min-height:3em}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<meta name="theme-color" content="#24160c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="العزبة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {});</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This browser cannot show the game.</canvas>
+<div id="load"><h1><span lang="ar" dir="rtl">العزبة</span></h1><div id="bar"><i></i></div><div id="say" role="status">Loading…</div></div>
+<script>
+// The engine and the game are stored compressed, in parts small enough for the host, and opened while loading.
+{
+const real = window.fetch.bind(window), files = {"index.wasm": {"parts": ["engine_0.bin?v=0.18.1"], "type": "application/wasm", "size": 39514754}, "index.pck": {"parts": ["game_0.bin?v=0.18.1", "game_1.bin?v=0.18.1"], "type": "application/octet-stream", "size": 54646904}, "computer.pck": {"parts": ["game_computer_0.bin?v=0.18.1", "game_computer_1.bin?v=0.18.1"], "type": "application/octet-stream", "size": 54646904}};
+// Phones read ETC2 textures and computers read S3TC, so each has its own game file.
+const gl = document.createElement('canvas').getContext('webgl2');
+if (gl && !gl.getExtension('WEBGL_compressed_texture_etc') && gl.getExtension('WEBGL_compressed_texture_s3tc')) files['index.pck'] = files['computer.pck'];
+if (gl && gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();
+window.fetch = (input, init) => {
+	const file = files[String(input.url || input).split(/[?#]/)[0].split('/').pop()];
+	if (!file) return real(input, init);
+	const joined = new ReadableStream({ async start(out) {
+		try {
+			for (const name of file.parts) {
+				const answer = await real(name);
+				if (!answer.ok) throw new Error(name + ' ' + answer.status);
+				const reader = answer.body.getReader();
+				for (;;) { const { done, value } = await reader.read(); if (done) break; out.enqueue(value); }
+			}
+			out.close();
+		} catch (error) { out.error(error); }
+	} });
+	return Promise.resolve(new Response(joined.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': file.type, 'Content-Length': String(file.size) } }));
+};
+}
+</script>
+<script src="index.js?v=0.18.1"></script>
+<script>
+// A photo of the farm, over the game. The game calls this with the picture and its words.
+window.izbaPicture = (data, name, press, save, share, close) => {
+	document.getElementById('shot')?.remove();
+	const box = document.createElement('div'), image = new Image(), words = document.createElement('div'), row = document.createElement('nav');
+	const file = new File([Uint8Array.from(atob(data), c => c.charCodeAt(0))], name, { type: 'image/jpeg' });
+	box.id = 'shot';
+	image.src = 'data:image/jpeg;base64,' + data;
+	image.alt = '';
+	words.textContent = press;
+	const add = (text, act, kind = 'button') => { const item = document.createElement(kind); item.textContent = text; if (act) item.onclick = act; row.append(item); return item; };
+	const allowed = !document.featurePolicy || document.featurePolicy.allowsFeature('web-share');
+	if (allowed && navigator.canShare && navigator.canShare({ files: [file] })) add(share, () => navigator.share({ files: [file] }).catch(() => {}));
+	const link = add(save, null, 'a');
+	link.href = image.src;
+	link.download = name;
+	add(close, () => { box.remove(); document.getElementById('canvas').focus(); });
+	box.append(image, words, row);
+	for (const kind of ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup', 'mousemove', 'wheel']) box.addEventListener(kind, e => e.stopPropagation());
+	document.body.append(box);
+};
+{
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":54646904,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, load = document.getElementById('load'), bar = document.querySelector('#bar i'), say = document.getElementById('say');
+const fail = text => { load.hidden = false; load.style.display = 'grid'; say.textContent = text; };
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) fail('This browser is missing: ' + missing.join(', '));
+else new Engine(config).startGame({ onProgress(now, total) {
+	const all = total || 50e6, part = Math.min(1, now / all);
+	bar.style.width = part * 100 + '%';
+	say.textContent = part < 1 ? 'Loading… ' + (now / 1e6).toFixed(0) + ' MB' : 'Building the desert…';
+} }).then(() => { load.style.display = 'none'; document.getElementById('canvas').focus(); }, e => fail('The game could not start: ' + (e.message || e)));
+}
+</script>
+</body>
+</html>
+

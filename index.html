@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العزبة</title>
+<meta name="description" content="لعبة عزبة في الصحراء: إبل وغنم ودجاج. نزّلها على الآيفون والأندرويد.">
+<meta property="og:title" content="العزبة">
+<meta property="og:description" content="لعبة عزبة في الصحراء: إبل وغنم ودجاج. نزّلها على الآيفون والأندرويد.">
+<meta property="og:image" content="https://wtttr7sas.github.io/izba/share.jpg">
+<meta property="og:url" content="https://wtttr7sas.github.io/izba/">
+<meta name="theme-color" content="#24160c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="العزبة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Plex;font-weight:500;src:url(plex_arabic_500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(plex_arabic_600.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#24160c;color:#f7ecdb;font:500 17px/1.75 Plex,system-ui,sans-serif}
+header{position:relative;min-height:min(62svh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px 88px;background:url(fajr.jpg) 63% 60%/cover}
+header::after{content:"";position:absolute;inset:auto 0 0;height:66%;background:linear-gradient(transparent,#24160cd9 58%,#24160c)}
+h1,header p{position:relative;z-index:1;width:100%;max-width:600px;margin-inline:auto}
+h1{margin-block:0;font-size:clamp(52px,15vw,96px);line-height:1.15;font-weight:600}
+header p{margin-block:0;font-size:19px}
+main{max-width:640px;margin:-64px auto 0;padding:0 20px 40px;position:relative;z-index:1}
+.go{display:grid;gap:12px}
+.go a{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:13px 18px;text-decoration:none;font-weight:600;font-size:21px;line-height:1.45;background:#4b2f1b;color:#f7ecdb}
+.go .first{background:#f2b14a;color:#2b1608}
+.go small{font-weight:500;font-size:15px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h2{font-size:22px;font-weight:600;margin:34px 0 6px}
+ol{margin:0;padding-inline-start:1.3em}
+li{margin:6px 0}
+p{margin:6px 0}
+li svg{width:22px;height:22px;vertical-align:-5px;margin-inline:3px}
+.card{background:#f7ecdb;color:#2b1608;border-radius:16px;padding:18px 20px}
+.card h2{margin-top:0}
+.card img{display:inline-block;width:52px;height:52px;border-radius:12px;margin:0;vertical-align:middle;margin-inline-end:10px}
+img{display:block;width:100%;height:auto;border-radius:10px;margin-top:14px}
+footer{color:#c9ae8e;font-size:15px;margin-top:34px}
+.ios .android,.droid .apple{display:none}
+@media (min-width:620px){.go{grid-template-columns:1fr 1fr}.ios .go,.droid .go{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script>
+{
+const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+document.body.className = iphone ? 'ios' : /Android/.test(navigator.userAgent) ? 'droid' : '';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+<header>
+<h1>العزبة</h1>
+<p>ابدأ بأرض فاضية، وكبّرها لين تصير عزبة إبل.</p>
+</header>
+<main>
+<div class="go android">
+<a class="first" href="izba.apk" download>نزّلها على الأندرويد<small>النسخة 0.18.1، حجمها 81 ميجا</small></a>
+</div>
+<section class="card apple" style="margin-top:14px">
+<h2><img src="icon-180.png" alt="">نزّلها على الآيفون</h2>
+<ol>
+<li>افتح هذي الصفحة في <b>Safari</b>.</li>
+<li>اضغط زر المشاركة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 11H5v10h14V11h-2"/></svg>، وإذا ما تشوفه اضغط <b>•••</b> أول.</li>
+<li>انزل واختر <b>إضافة إلى الشاشة الرئيسية</b>، ثم <b>إضافة</b>.</li>
+<li>افتح <b>العزبة</b> من شاشة جوالك. أول مرة تحمّل 50 ميجا، وبعدها تفتح أسرع.</li>
+</ol>
+<p>العب من الأيقونة دايم، لأن عزبتك تنحفظ فيها.</p>
+</section>
+<section class="android">
+<h2>التثبيت على الأندرويد</h2>
+<ol>
+<li>افتح الملف بعد ما يكتمل التحميل.</li>
+<li>إذا طلع لك "مصدر غير معروف"، اضغط الإعدادات واسمح للمتصفح.</li>
+<li>ارجع واضغط تثبيت.</li>
+</ol>
+</section>
+<h2>صور من اللعبة</h2>
+<img src="game.jpg" alt="العزبة من فوق: الحظائر وسيارة الماء" width="1600" height="900" loading="lazy">
+<img src="maghrib.jpg" alt="الغنم وقت المغرب والخيمة وراها" width="1600" height="900" loading="lazy">
+<div class="go" style="margin-top:22px"><a href="play/">جرّبها في المتصفح<small>بدون تثبيت</small></a></div>
+<footer>لعبة مجانية قيد التطوير.</footer>
+</main>
+</body>
+</html>

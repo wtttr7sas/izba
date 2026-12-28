@@ -1,12 +1,12 @@
 {
  "format": 1,
  "latest": {
-  "version": "0.21.0",
-  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.21.0",
+  "version": "0.22.0",
+  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.22.0",
   "size": 82,
   "text": {
-   "ar": "حلال أقرب للواقع: يبرك ويقوم ويرضع ويجتر ويتمرغ، والكلب يسوق القطيع. ومعزل للصغار يزيد الحليب، وقفل لحظيرة الدجاج، وحمام وعصافير تزور العزبة، والقطط تتسلل لها.",
-   "en": "Livelier herds that lie down, rise, suckle, chew the cud and roll in the dust, and a dog that drives them home. A pen for the young that leaves more milk, a lock for the hens, and pigeons and sparrows that visit while the cats creep up on them."
+   "ar": "رتب عزبتك على كيفك: اضغط مطوّل على أي مبنى أو الخيمة أو سيارة الماء وانقله ولفّه، وانقل أي حظيرة من بطاقتها والحلال ينتقل معها.",
+   "en": "Arrange your farm as you like: press long on a building, the tent or the water truck to move and turn it, and move any pen from its card with the herd in it."
   }
  },
  "events": []

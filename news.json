@@ -1,12 +1,12 @@
 {
  "format": 1,
  "latest": {
-  "version": "0.22.0",
-  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.22.0",
+  "version": "0.23.0",
+  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.23.0",
   "size": 82,
   "text": {
-   "ar": "رتب عزبتك على كيفك: اضغط مطوّل على أي مبنى أو الخيمة أو سيارة الماء وانقله ولفّه، وانقل أي حظيرة من بطاقتها والحلال ينتقل معها.",
-   "en": "Arrange your farm as you like: press long on a building, the tent or the water truck to move and turn it, and move any pen from its card with the herd in it."
+   "ar": "قطة العزبة صارت أقرب للحقيقي: شكل جديد لها ولصغارها الثلاثة، ومشي وركض جديد، مع كل حركاتها القديمة.",
+   "en": "The cat of the farm looks far more real: a new shape for her and her three kittens, a new walk and run, and all her old moves."
   }
  },
  "events": []

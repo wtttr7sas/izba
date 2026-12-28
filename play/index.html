@@ -37,7 +37,7 @@ background:linear-gradient(#2f6194 0,#cfae86 52%,#d79a5c 52.2%,#9c5a2c 100%)}
 <script>
 // The engine and the game are stored compressed, in parts small enough for the host, and opened while loading.
 {
-const real = window.fetch.bind(window), files = {"index.wasm": {"parts": ["engine_0.bin?v=0.20.0"], "type": "application/wasm", "size": 39514754}, "index.pck": {"parts": ["game_0.bin?v=0.20.0", "game_1.bin?v=0.20.0"], "type": "application/octet-stream", "size": 53742908}, "computer.pck": {"parts": ["game_computer_0.bin?v=0.20.0", "game_computer_1.bin?v=0.20.0"], "type": "application/octet-stream", "size": 53742908}};
+const real = window.fetch.bind(window), files = {"index.wasm": {"parts": ["engine_0.bin?v=0.21.0"], "type": "application/wasm", "size": 39514754}, "index.pck": {"parts": ["game_0.bin?v=0.21.0", "game_1.bin?v=0.21.0"], "type": "application/octet-stream", "size": 55602856}, "computer.pck": {"parts": ["game_computer_0.bin?v=0.21.0", "game_computer_1.bin?v=0.21.0"], "type": "application/octet-stream", "size": 55602856}};
 // Phones read ETC2 textures and computers read S3TC, so each has its own game file.
 const gl = document.createElement('canvas').getContext('webgl2');
 if (gl && !gl.getExtension('WEBGL_compressed_texture_etc') && gl.getExtension('WEBGL_compressed_texture_s3tc')) files['index.pck'] = files['computer.pck'];
@@ -60,7 +60,7 @@ window.fetch = (input, init) => {
 };
 }
 </script>
-<script src="index.js?v=0.20.0"></script>
+<script src="index.js?v=0.21.0"></script>
 <script>
 // A photo of the farm, over the game. The game calls this with the picture and its words.
 window.izbaPicture = (data, name, press, save, share, close) => {
@@ -83,7 +83,7 @@ window.izbaPicture = (data, name, press, save, share, close) => {
 	document.body.append(box);
 };
 {
-const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":53742908,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, load = document.getElementById('load'), bar = document.querySelector('#bar i'), say = document.getElementById('say');
+const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":55602856,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, load = document.getElementById('load'), bar = document.querySelector('#bar i'), say = document.getElementById('say');
 const fail = text => { load.hidden = false; load.style.display = 'grid'; say.textContent = text; };
 const missing = Engine.getMissingFeatures({ threads: false });
 if (missing.length) fail('This browser is missing: ' + missing.join(', '));

@@ -1,12 +1,12 @@
 {
  "format": 1,
  "latest": {
-  "version": "0.20.0",
-  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.20.0",
-  "size": 80,
+  "version": "0.21.0",
+  "android": "https://wtttr7sas.github.io/izba/izba.apk?v=0.21.0",
+  "size": 82,
   "text": {
-   "ar": "قطط ودجاج أنشط بحركات جديدة، وأيقونات تنبض تدل اللاعب الجديد، وكاميرا تبعد حتى تشوف كل الحظائر.",
-   "en": "Livelier cats and hens with new moves, icons that beat to guide a new player, and a camera that rises until you see every pen."
+   "ar": "حلال أقرب للواقع: يبرك ويقوم ويرضع ويجتر ويتمرغ، والكلب يسوق القطيع. ومعزل للصغار يزيد الحليب، وقفل لحظيرة الدجاج، وحمام وعصافير تزور العزبة، والقطط تتسلل لها.",
+   "en": "Livelier herds that lie down, rise, suckle, chew the cud and roll in the dust, and a dog that drives them home. A pen for the young that leaves more milk, a lock for the hens, and pigeons and sparrows that visit while the cats creep up on them."
   }
  },
  "events": []

@@ -1,6 +1,6 @@
 // Keeps the game on the phone after the first time, so that it opens quickly and also without a connection.
 // Large files carry the version in their address and never change; everything else is asked for first and kept as a reserve.
-const STORE = 'izba-0.20.0';
+const STORE = 'izba-0.21.0';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => event.waitUntil((async () => {
 	for (const name of await caches.keys()) if (name.startsWith('izba-') && name !== STORE) await caches.delete(name);

@@ -10,6 +10,7 @@ export class Graph{
  near(x,z,r){const o=new Set(),k=Math.ceil(r/this.G);for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++){const g=this.grid.get(this.key(x+a*this.G,z+b*this.G));if(g)for(const i of g)o.add(i)}return[...o]}
  other(e,n){return this.e[e*2]===n?this.e[e*2+1]:this.e[e*2]}
  pt(e,a,s){const b=this.other(e,a),t=s/this.L[e];return[this.x[a]+(this.x[b]-this.x[a])*t,this.z[a]+(this.z[b]-this.z[a])*t,(this.x[b]-this.x[a])/this.L[e],(this.z[b]-this.z[a])/this.L[e]]}
+ onRoad(x,z,p=0){for(const e of this.near(x,z,20)){const u=this.e[e*2],v=this.e[e*2+1],dx=this.x[v]-this.x[u],dz=this.z[v]-this.z[u],t=Math.max(0,Math.min(1,((x-this.x[u])*dx+(z-this.z[u])*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(this.x[u]+dx*t-x,this.z[u]+dz*t-z)<this.w[e]/2+p)return true}return false}
  snap(x,z,r=150,ok=()=>true){let b=null,bd=1e9;for(const e of this.near(x,z,r)){if(!this.main[e]||!ok(e))continue;const u=this.e[e*2],dx=this.x[this.e[e*2+1]]-this.x[u],dz=this.z[this.e[e*2+1]]-this.z[u],L=this.L[e];if(L<.5)continue;const s=Math.max(0,Math.min(1,((x-this.x[u])*dx+(z-this.z[u])*dz)/L/L)),d=Math.hypot(this.x[u]+dx*s-x,this.z[u]+dz*s-z);if(d<bd){bd=d;b={e,a:u,s:s*L,d}}}return b||(r<1600?this.snap(x,z,r*3,ok):null)}
  // A* ; returns points from start to goal
  route(x0,z0,x1,z1,cap=60000){const A=this.snap(x0,z0),B=this.snap(x1,z1);if(!A||!B)return null;const S=++this.run,g=this.gs,F=this.from,st=this.st,goal=[this.e[B.e*2],this.e[B.e*2+1]],hp=[];const h=n=>Math.hypot(this.x[n]-x1,this.z[n]-z1);

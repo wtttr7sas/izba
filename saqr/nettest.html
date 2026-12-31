@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><title>net test</title><p id="o">...</p><script src="lib/peerjs.min.js"></script><script>
+const o=document.getElementById('o'),L=[],t=Date.now(),say=s=>{L.push(((Date.now()-t)/1000).toFixed(1)+'s '+s);o.textContent=L.join(' | ')};
+const id='sharqiya-test-'+Math.random().toString(36).slice(2,8),a=new Peer(id);a.on('error',e=>say('A '+e.type));a.on('open',()=>{say('A open');a.on('connection',c=>c.on('data',d=>{say('A got '+d);c.send('pong')}));const b=new Peer();b.on('error',e=>say('B '+e.type));b.on('open',()=>{say('B open');const c=b.connect(id,{serialization:'json'});c.on('open',()=>{say('link');c.send('ping')});c.on('data',d=>say('B got '+d))})});</script>

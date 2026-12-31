@@ -48,7 +48,7 @@ export function ground(){const R=96,A=128,p=[],ix=[];for(let i=0;i<=R;i++){const
  const m=new THREE.MeshStandardMaterial({roughness:.95,polygonOffset:true,polygonOffsetFactor:1.5,polygonOffsetUnits:6});
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+TERR+'varying vec3 vW;').replace('#include <begin_vertex>',`vec3 transformed=position;vec2 q=(modelMatrix*vec4(position,1.)).xz;float cs=coast(q);transformed.y=duneH(q)-6.*smoothstep(8.,-30.,cs);`).replace('#include <worldpos_vertex>','vec4 worldPosition=modelMatrix*vec4(transformed,1.);vW=worldPosition.xyz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+TERR+'uniform sampler2D uMap,uDet;uniform vec3 uCam;uniform float uNight;varying vec3 vW;float cst;vec3 dt;float dn;float amp;')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+TERR+'uniform sampler2D uMap,uDet;uniform vec3 uCam,uHor;uniform float uNight;varying vec3 vW;float cst;vec3 dt;float dn;float amp;')
   .replace('#include <map_fragment>',`cst=coast(vW.xz);if(cst<-26.)discard;dn=distance(vW,uCam);float nr=smoothstep(1500.,250.,dn);vec2 uv=muv(vW.xz);
    vec4 dd=texture(uData,uv);amp=dd.g;vec3 far=texture(uMap,uv).rgb;vec3 nearC=textureLod(uMap,uv,2.7).rgb;nearC=mix(nearC,vec3(.56,.43,.27),.40)*1.08;vec3 g=mix(far,nearC,nr);
    dt=texture(uDet,vW.xz*.11).xyz;float b1=texture(uDet,vW.xz*.021).b,b2=texture(uDet,vW.zx*.0041).b;float dfade=smoothstep(500.,40.,dn);
@@ -58,6 +58,7 @@ export function ground(){const R=96,A=128,p=[],ix=[];for(let i=0;i<=R;i++){const
   .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.96,.35,smoothstep(3.,-4.,cst));')
   .replace('#include <normal_fragment_maps>',`{vec3 N=vec3(0.,1.,0.);if(amp>.004){float e=3.;float h0=duneH(vW.xz);N=normalize(vec3(h0-duneH(vW.xz+vec2(e,0.)),e,h0-duneH(vW.xz+vec2(0.,e))));}
    float k=smoothstep(260.,8.,dn)*(amp>.02?.9:.45);vec2 r=(dt.xy-.5)*k;N=normalize(N+vec3(r.x,0.,r.y));normal=normalize((viewMatrix*vec4(N,0.)).xyz);}`)
+  .replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,smoothstep(9000.,18000.,dn));')
   .replace('#include <emissivemap_fragment>',`{float l=texture(uData,muv(vW.xz)).b;totalEmissiveRadiance+=vec3(1.,.56,.22)*uNight*(l*l*1.1*smoothstep(500.,2600.,dn)+l*.05);}`)};
  const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;return o}
 // ---- sea with planar reflection
@@ -81,7 +82,7 @@ export class Sea{
    vec3 o=mix(col,refl,F)+spec;
    float fo=texture(uWat,p*.028+vec2(uT*.012,0.)).z;float w1=sin(c*.42+uT*.9+fo*5.);float foam=smoothstep(-34.,-1.,c)*smoothstep(.62,1.25,w1*.5+fo+.35*smoothstep(-9.,-1.,c));foam+=smoothstep(.40,.62,e.z*.9+a.z*.75)*.45*f1*calm;
    o=mix(o,(uSunC*day*1.0+uHor*.55),clamp(foam,0.,1.)*.72);
-   gl_FragColor=vec4(o,smoothstep(3.,-9.,c+fo*2.)*.98);}`});
+   o=mix(o,uHor,smoothstep(12000.,24000.,d));gl_FragColor=vec4(o,smoothstep(3.,-9.,c+fo*2.)*.98);}`});
   this.mesh=new THREE.Mesh(g,this.m);this.mesh.frustumCulled=false;this.mesh.position.y=this.y;this.mesh.renderOrder=2}
  reflect(r,scene,cam,on,hide){this.u.uRk.value=on?1:0;if(!on)return;const v=this.cam,y=this.y;v.fov=cam.fov;v.aspect=cam.aspect;v.near=.5;v.far=9000;
   v.position.set(cam.position.x,2*y-cam.position.y,cam.position.z);const f=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion),u=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);f.y*=-1;u.y*=-1;v.up.copy(u).negate();v.lookAt(v.position.clone().add(f));v.updateMatrixWorld();v.updateProjectionMatrix();

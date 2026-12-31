@@ -40,7 +40,7 @@ export async function materials(an){const[col,nro]=await Promise.all([layers('as
     if(ax>hw){float t=ax-hw;if(c<=3){vec2 q=fract(vWP.xz*2.6);float g=smoothstep(.0,.07,q.x)*smoothstep(0.,.07,q.y);col=mix(vec3(.34,.28,.22),vec3(.40,.35,.29),step(.5,fract(floor(vWP.x*2.6)*.5+floor(vWP.z*2.6)*.5)))*(.75+.4*a.b)*mix(.7,1.,mix(1.,g,smoothstep(90.,20.,d)));if(t<.32)col=mix(vec3(.62,.60,.55),mix(vec3(.05),vec3(.72,.50,.06),step(.5,fract(s/2.))),c<=2?.9*ef:.0)*(.8+.3*a.b);}else col=vec3(.42,.34,.24)*(.7+.6*a.b);}
     if(uNight>.02&&c<=3){float pr=c==3?46.:34.;float q=(fract((s-(c==3?14.:18.))/pr+.5)-.5)*pr;rE=vec3(1.,.58,.25)*exp(-(q*q)/(c==3?90.:150.)-ax*ax*.004)*uNight*(col+.03)*(c==3?1.3:2.6);}}
    diffuseColor.rgb=col;`)
-  .replace('#include <roughnessmap_fragment>','float roughnessFactor=rR;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=rE;')};
+  .replace('#include <roughnessmap_fragment>','float roughnessFactor=rR;').replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse=mix(vec3(dot(reflectedLight.indirectDiffuse,vec3(.3,.59,.11))),reflectedLight.indirectDiffuse,.25)*vec3(1.05,1.,.95);reflectedLight.indirectSpecular*=.3;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=rE;')};
  return{b,r}}
 function idx(buf){const h=new Int32Array(buf,0,1),n=h[0],a=new Int32Array(buf,4,n*4);return{n,a,d:new Int16Array(buf,4+n*16)}}
 export class City{

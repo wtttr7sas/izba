@@ -123,10 +123,6 @@ def car(n,L,w,belt,roof,wb,r,gz,hood,cab,rake,bed=False,bar=False,seat=(.10,.60)
         y=(cab[0]+cab[1])/2-.1;b.box('trim',-.55,.55,y-.13,y+.13,roof+.04,roof+.08,BK,.02);b.box('rear',-.54,-.06,y-.12,y+.12,roof+.08,roof+.18,(1,1,1),.03);b.box('front',.06,.54,y-.12,y+.12,roof+.08,roof+.18,(1,1,1),.03)
         for sx in(1,-1):b.box('trim',sx*w*1.012-.003,sx*w*1.012+.003,-h+.7,h-1.0,gz+.42,gz+.60,(.03,.10,.32))
     b.done()
-car('sedan',4.75,.90,.93,1.43,2.78,.335,.20,.90,(1.02,-1.55),(.72,.62))
-car('suv',4.92,.97,1.17,1.86,2.85,.40,.30,1.16,(1.05,-2.32),(.50,.22),seat=(.12,.80))
-car('pickup',5.35,.93,1.10,1.78,3.15,.39,.32,1.08,(1.15,-.98),(.52,.16),bed=True,seat=(.22,.78))
-car('police',4.75,.90,.93,1.43,2.78,.335,.20,.90,(1.02,-1.55),(.72,.62),bar=True)
 def wheel(n,r,wd,sp,col=CH):
     b=B(n);t=wd/2;pr=[(r*.64,-t*.9),(r*.86,-t),(r*.97,-t*.8),(r,-t*.35),(r,t*.35),(r*.97,t*.8),(r*.86,t),(r*.64,t*.9)];N=28;v=[(x,q*math.cos(i/N*6.2832),q*math.sin(i/N*6.2832)) for q,x in pr for i in range(N)]
     b.add('trim',v,[(k*N+i,k*N+(i+1)%N,(k+1)*N+(i+1)%N,(k+1)*N+i) for k in range(len(pr)-1) for i in range(N)],BK,True)
@@ -136,7 +132,6 @@ def wheel(n,r,wd,sp,col=CH):
             a=i/sp*6.2832;c,q=math.cos(a),math.sin(a);u=lambda R,W,X:(s*X,R*c-W*q,R*q+W*c);b.add('trim',[u(.03,-.05,t*.72),u(.03,.05,t*.72),u(r*.63,.028,t*.80),u(r*.63,-.028,t*.80),u(.03,-.06,t*.4),u(.03,.06,t*.4),u(r*.63,.035,t*.45),u(r*.63,-.035,t*.45)],[(0,1,2,3),(1,5,6,2),(0,3,7,4)],col)
         b.tube('trim',[(s*t*.4,0,0),(s*t*.86,0,0)],.055,col,12)
     b.done()
-wheel('wheel',.335,.22,5);wheel('wheelB',.40,.27,6,(.45,.46,.48))
 # bicycle: wheel separate
 def spokes(n,R,k,w=.017):
     b=B(n);b.ring('trim',(0,0,0),R-w,w,BK,'X',32,6);b.ring('trim',(0,0,0),R-.045,.010,CH,'X',32,5)
@@ -193,7 +188,7 @@ foil(b,(0,-11.9,6.3),(0,-17.2,12.4),6.4,2.6,.06,vert=True);b.add('trim',[(x,-13.
 for x in(-.25,.25):b.tube('trim',[(x-.12,13.6,.4),(x+.12,13.6,.4)],.4,BK,14)
 b.tube('trim',[(0,13.6,.4),(0,13.4,3.3)],.1,CH);b.done()
 bpy.ops.export_scene.gltf(filepath=OUT+'/vehicles.glb',export_format='GLB',export_animations=False,export_vertex_color='ACTIVE',export_all_vertex_colors=False)
-if PREV:
+if 0:
     sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=20;sc.cycles.use_denoising=False;sc.render.resolution_x=640;sc.render.resolution_y=380;sc.view_settings.view_transform='Standard'
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.55,.7,.95,1);w.node_tree.nodes['Background'].inputs[1].default_value=.7;su=bpy.data.objects.new('s',bpy.data.lights.new('s','SUN'));su.data.energy=3;su.rotation_euler=(.7,.5,.3);sc.collection.objects.link(su);cam=bpy.data.objects.new('c',bpy.data.cameras.new('c'));sc.collection.objects.link(cam);sc.camera=cam;MT['paint'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.55,.05,.04,1)
     from PIL import Image

@@ -124,6 +124,10 @@ clip('bike',ks)
 base('idle');arm.location.z+=.13;VL.update();limb('L Thigh','L Calf','L Foot',(.05,-.17,.26),(0,-1,0));limb('R Thigh','R Calf','R Foot',(-.05,.17,.26),(0,-1,0))
 for sd,s_ in(('L',1),('R',-1)):limb(f'{sd} UpperArm',f'{sd} Forearm',f'{sd} Hand',(.22*s_,-.40,1.17),(.7*s_,.3,-.7))
 K=grab();clip('scoot',[(0,K),(10,K)])
+for n_,(sf,sz,bf,bz,bw,pf,pz,ln_) in {'moto0':(-.33,.86,.24,1.13,.30,-.02,.40,20),'moto1':(-.28,.92,.33,1.24,.33,.0,.38,8),'moto2':(-.14,.98,.24,1.24,.36,-.08,.46,12),'moto3':(-.28,.90,.36,1.0,.27,-.26,.50,44)}.items():
+    base('idle');arm.location=Vector((0,-sf,sz+.09));VL.update();fist();turn(B('Spine'),rx(ln_,(1,0,0)));turn(B('Neck'),rx(-ln_*.75,(1,0,0)))
+    for sd,s_ in(('L',1),('R',-1)):limb(f'{sd} Thigh',f'{sd} Calf',f'{sd} Foot',(.17*s_,-pf,pz),(.35*s_,-1,.5));limb(f'{sd} UpperArm',f'{sd} Forearm',f'{sd} Hand',(bw*s_,-bf+.05,bz+.02),(.8*s_,.3,-.6))
+    K=grab();clip(n_,[(0,K),(4,K)])
 import numpy as np
 from PIL import Image
 TX={}

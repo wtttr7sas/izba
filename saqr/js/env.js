@@ -38,7 +38,7 @@ export class Env{
   this.sun.color.setRGB(...t.sun);this.sun.intensity=t.p;this.hemi.color.copy(U.uZen.value).lerp(U.uHor.value,.45);this.hemi.groundColor.setRGB(.42*t.sun[0],.34*t.sun[1],.24*t.sun[2]);this.hemi.intensity=t.night===1?1.1:.7;
   this.rt?.dispose();this.rt=this.pm.fromScene(this.envScene,0,.1,10);this.scene.environment=this.rt.texture;this.scene.environmentIntensity=t.night===1?1.:.8}
  shadow(size){const s=this.sun.shadow;s.mapSize.set(size,size);s.bias=-.0006;s.normalBias=.35;s.map?.dispose();s.map=null}
- follow(p,fwd,alt){const s=this.sun.shadow,c=s.camera,R=Math.min(620,95+alt*1.5),q=Math.round(R/40)*40+40;if(c.right!==q){c.left=c.bottom=-q;c.right=c.top=q;c.near=10;c.far=2600;c.updateProjectionMatrix();s.normalBias=q/s.mapSize.x*2.2}
+ follow(p,fwd,q){const s=this.sun.shadow,c=s.camera;if(c.right!==q){c.left=c.bottom=-q;c.right=c.top=q;c.near=10;c.far=2600;c.updateProjectionMatrix();s.normalBias=q/s.mapSize.x*2.2}
   const tx=2*q/s.mapSize.x*4,L=U.uSun.value,t=this.sun.target.position;t.set(p.x+fwd.x*q*.6,0,p.z+fwd.z*q*.6);t.x=Math.round(t.x/tx)*tx;t.z=Math.round(t.z/tx)*tx;this.sun.position.copy(t).addScaledVector(L,1300);this.sun.target.updateMatrixWorld()}
 }
 // ---- ground

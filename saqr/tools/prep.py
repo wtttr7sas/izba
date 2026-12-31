@@ -10,6 +10,13 @@ CX,CZ,H=-500.,-1000.,20000.   # map square
 J=lambda n:json.load(open(f'{SRC}/data/{n}.json'))
 B=J('buildings')['buildings'];R=J('roads')['roads'];L=J('leisure')['leisure'];W=J('water')['water'];T=J('railway')['railway']
 rng=np.random.default_rng(5)
+# invented airport on the empty reclaimed land east of the city: centre, axis angle
+AX,AZ,AT=6200.,-4500.,1.92
+def ap(u,v):return [AX+u*math.cos(AT)-v*math.sin(AT),AZ+u*math.sin(AT)+v*math.cos(AT)]
+_t=ap(0,-430);_b=min((math.dist(q,_t),q) for r in R if r['c'] in('primary','secondary','tertiary','residential','trunk','unclassified') for q in (r['p'][0],r['p'][-1]) if q[0]>_t[0])
+print('access road',_b)
+_n=max(2,int(_b[0]/90));R.append({'p':[[_t[0]+(_b[1][0]-_t[0])*k/_n,_t[1]+(_b[1][1]-_t[1])*k/_n] for k in range(_n+1)],'w':10,'c':'tertiary','n':'طريق المطار'});R.append({'p':[ap(u,-430) for u in range(-240,241,40)],'w':10,'c':'tertiary','n':'طريق المطار'})
+
 # ---- land / sea from the OSM coastline (land is on the left)
 bb=box(CX-H,CZ-H,CX+H,CZ+H)
 cl=[LineString(w['p']) for w in W if w['t']=='coastline']
@@ -70,6 +77,7 @@ for r in R:
     w=max(1.6,r['w']/(2*H)*N);q=px(r['p'])
     dr.line(q,fill=255 if r['c'] in big else 190,width=max(1,round(w)),joint='curve')
     dl.line(q,fill=255 if r['c'] in big else 110,width=max(1,round(w)))
+dr.polygon(px([ap(-780,-26),ap(780,-26),ap(780,26),ap(-780,26)]),fill=255);dr.polygon(px([ap(-230,-120),ap(230,-120),ap(230,-330),ap(-230,-330)]),fill=150)
 gm=Image.new('L',(N,N),0);dg=ImageDraw.Draw(gm)
 for l in L:
     if l['t'] in('park','grass','pitch','garden','golf_course','stadium','forest','recreation_ground','common') and len(l['p'])>2:
@@ -194,7 +202,8 @@ for r in R:
             x,z=a.x-dz/l*o*sd,a.y+dx/l*o*sd
             if ok(x,z):pm.append((x,z))
             s+=34
-va=np.argwhere(veg>.35);sel=va[rng.choice(len(va),min(26000,len(va)),replace=False)]
+va=np.argwhere(veg>.35);TREES_BASE=len(pm)
+sel=va[rng.choice(len(va),min(26000,len(va)),replace=False)]
 for a,b in sel:pm.append(((b+rr.random())/K*2*H+CX-H,(a+rr.random())/K*2*H+CZ-H))
 cellp={}
 for x,z in pm:
@@ -208,4 +217,4 @@ print('palms',len(pm),'mosques',len(mos))
 st=[]
 for l in L:
     if l['t']=='stadium':st.append({'n':l['n'],'p':l['p']})
-json.dump({'mosques':mos,'stadiums':st},open(f'{OUT}/extra.json','w'),ensure_ascii=False,separators=(',',':'))
+old=json.load(open(OUT+'/../../build/extra_old.json'));old.update({'airport':[AX,AZ,AT]});json.dump({**old,'mosques':mos,'stadiums':st},open(f'{OUT}/extra.json','w'),ensure_ascii=False,separators=(',',':'))

@@ -56,15 +56,15 @@ function buildings(tx,tz,lod){const m=new Mesh(),ix=tx>>1,iz=tz>>1,e=Bi.get(ix+i
       else for(let c=0;c<Math.min(14,A/170);c++){const s=spot();if(s)cyl(m,s[0],s[1],h,h+.7,.45,MT,7)}}
   }
   return m.k?m.out():null}
-const Y=[.20,.17,.15,.12,.10,.24];
-function roads(ix,iz){const e=Ri.get(ix+iz*100);if(!e)return null;let o=e[1];const m=new Mesh(),big=[],lamps=[];const x0=CX-H+(ix+.5)*CS,z0=CZ-H+(iz+.5)*CS;
+const Y=[.065,.055,.048,.038,.03,.075];
+function roads(ix,iz){const e=Ri.get(ix+iz*100);if(!e)return null;let o=e[1];const m=new Mesh(),big=[],lamps=[],lyaw=[];const x0=CX-H+(ix+.5)*CS,z0=CZ-H+(iz+.5)*CS;
   for(let b=0;b<e[0];b++){const w=R[o]&65535,c=w&15,n=w>>4;let W=(R[o+1]&65535)/10;o+=2;const P=[];for(let i=0;i<n;i++)P.push([R[o++]/5,R[o++]/5]);
     if(c===3)W=Math.max(W,7);const pad=c===5?1:c>=4?.4:c===3?1.6:2.4,hw=W/2+pad;let s=0,L=0;for(let i=1;i<n;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(L<.5)continue;
     for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],q=P[i],d=P[Math.min(n-1,i+1)];let ax=q[0]-a[0],az=q[1]-a[1],bx=d[0]-q[0],bz=d[1]-q[1];const la=Math.hypot(ax,az),lb=Math.hypot(bx,bz);if(la){ax/=la;az/=la;s+=la}if(lb){bx/=lb;bz/=lb}
-      let nx=-(az+bz),nz=ax+bx;const l=Math.hypot(nx,nz)||1;nx/=l;nz/=l;const f=Math.min(1.8,1/Math.max(.5,la&&lb?Math.abs(nx*-az+nz*ax):1)),g=hw*f,y=Y[c]+(b%7)*.004,k=m.k,cl=[W/40,Math.min(1,s/12,(L-s)/12)*1,0];
+      let nx=-(az+bz),nz=ax+bx;const l=Math.hypot(nx,nz)||1;nx/=l;nz/=l;const f=Math.min(1.8,1/Math.max(.5,la&&lb?Math.abs(nx*-az+nz*ax):1)),g=hw*f,y=Y[c]+(b%7)*.0012,k=m.k,cl=[W/40,Math.min(1,s/12,(L-s)/12)*1,0];
       m.v(q[0]+nx*g,y,q[1]+nz*g,0,1,0,cl,-1,s,c,hw);m.v(q[0]-nx*g,y,q[1]-nz*g,0,1,0,cl,1,s,c,hw);if(i)m.i.push(k-2,k,k-1,k-1,k,k+1)}
     if(c<=2&&L>60)big.push([W,c,P.map(p=>[p[0]+x0,p[1]+z0])]);
-    if(c<=1||c===3&&b%3===0){let d=c===3?14:18,a=0,sd=1;for(let i=1;i<n;i++){const p=P[i-1],q=P[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);while(d<a+l){const t=(d-a)/l,nx=-(q[1]-p[1])/l,nz=(q[0]-p[0])/l;lamps.push(p[0]+(q[0]-p[0])*t+nx*(W/2+.8)*sd,c===3?6:10,p[1]+(q[1]-p[1])*t+nz*(W/2+.8)*sd);sd=-sd;d+=c===3?46:34}a+=l}}}
-  if(!m.k)return null;const r=m.out();r.big=big;r.lamps=new Float32Array(lamps);return r}
+    if(c<=1||c===3&&b%3===0){let d=c===3?14:18,a=0,sd=1;for(let i=1;i<n;i++){const p=P[i-1],q=P[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);while(d<a+l){const t=(d-a)/l,nx=-(q[1]-p[1])/l,nz=(q[0]-p[0])/l;{const k=c===3?1.2:1.95;lamps.push(p[0]+(q[0]-p[0])*t+nx*(W/2+.6-k)*sd,c===3?6.1:9.8,p[1]+(q[1]-p[1])*t+nz*(W/2+.6-k)*sd);lyaw.push(Math.atan2(nx*sd,nz*sd))}sd=-sd;d+=c===3?46:34}a+=l}}}
+  if(!m.k)return null;const r=m.out();r.big=big;r.lamps=new Float32Array(lamps);r.lyaw=new Float32Array(lyaw);return r}
 onmessage=({data:d})=>{if(d.B){[B,Bi]=index(d.B);[R,Ri]=index(d.R);return}
   const g=d.kind==='r'?roads(d.x,d.z):buildings(d.x,d.z,d.lod);postMessage({id:d.id,g},g?[g.p.buffer,g.n.buffer,g.c.buffer,g.f.buffer,g.i.buffer]:[])};

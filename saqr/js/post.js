@@ -20,7 +20,7 @@ export class Post{
     vec3 c=texture2D(tC,v).rgb;
     if(dot(vel,vel)>1e-7){float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5;float n=1.;for(int i=0;i<6;i++){vec2 q=v+vel*((float(i)+.5+j)/6.-.5);float zz=texture2D(tD,q).r;float k=step(.965,zz);c+=min(texture2D(tC,q).rgb,vec3(12.))*k;n+=k;}c/=n;}
     if(uAO>0.){vec2 e=1.6/uRes;float a=(texture2D(tA,v+e).r+texture2D(tA,v-e).r+texture2D(tA,v+vec2(e.x,-e.y)).r+texture2D(tA,v+vec2(-e.x,e.y)).r)*.25;c*=mix(1.,a,uAO*smoothstep(650.,300.,d));}
-    if(!sky){float hy=max(uCam.y,0.),dy=dir.y;float H=420.;float t=abs(dy)>1e-4?H/dy*(1.-exp(-d*dy/H)):d;float od=uFogD*exp(-hy/H)*t;od+=uFogD*.30*d;float f=1.-exp(-pow(max(od,0.),1.15));vec3 fd=normalize(vec3(dir.x,max(dir.y,.015),dir.z));c=mix(c,skyC(fd),max(clamp(f,0.,1.),smoothstep(12000.,32000.,d)));}
+    if(!sky){float hy=max(uCam.y,0.),dy=dir.y;float H=420.;float t=abs(dy)>1e-4?H/dy*(1.-exp(-d*dy/H)):d;float od=uFogD*exp(-hy/H)*t;od+=uFogD*.30*d;float f=1.-exp(-pow(max(od,0.),1.15));vec3 fd=normalize(vec3(dir.x,max(dir.y,.015),dir.z));c=mix(c,skyC(fd),max(clamp(f,0.,1.),smoothstep(8000.,20000.,d)));}
     c+=texture2D(tB,v).rgb*.16;c+=uSunC*uGlow*texture2D(tG,v).r*.15*(d<13.?.45:1.);
     c*=uEx;vec2 q=v-.5;c*=1.-dot(q,q)*(.55+.5*uDive);
     c=aces(c*1.25);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,uSat);c=mix(c,c*mix(vec3(.90,.98,1.08),vec3(1.06,1.01,.93),smoothstep(.05,.7,l)),.75);c=mix(c,c*c*(3.-2.*c),.22);

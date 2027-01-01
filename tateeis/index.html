@@ -901,7 +901,7 @@ const mkBot = (c, i) => ({ c, t: 0, ox: 0, oz: 0, wob: 0, stuck: 0, score: 0, pa
 function crew(k) {
   k = clamp(k, 4, MAXP); poolTo(k); setCrew(POOL.slice(0, k)); }
 function poolTo(k) { if (!POOL.length) { POOL.push(...allCars); BPOOL.push(...bots); }
-  while (POOL.length < k) { const i = POOL.length, c = new Car(i, XPAINT[i - 4], 'لاعب ' + (i + 1)); c.base = c.name; c.gi = i; c.place(me.pos.x + 400, me.pos.z, 0); POOL.push(c); BPOOL.push(mkBot(c, i - 1)); }
+  while (POOL.length < k) { const i = POOL.length, c = new Car(i, XPAINT[i - 4], 'لاعب ' + (i + 1)); c.base = c.name; c.gi = i; c.place(me.pos.x + 400, me.pos.z, 0); allCars.splice(allCars.indexOf(c), 1); c.grp.visible = c.wm.visible = false; /* المنشئ يضيفها لحاله، وsetCrew هي اللي تقرر */ POOL.push(c); BPOOL.push(mkBot(c, i - 1)); }
 }
 function setCrew(L) { if (L.length === allCars.length && L.every((c, i) => c === allCars[i])) return;
   allCars.length = 0; allCars.push(...L); bots.length = 0; bots.push(...BPOOL.filter(b => L.includes(b.c))); POOL.forEach(c => { const on = L.includes(c); if (!on) { c.repair(); c.net = false; c.nt = null; c.pos.x += 5000; c.v.set(0, 0, 0); c.in.gas = 0; } c.grp.visible = c.wm.visible = on; }); crewUI();

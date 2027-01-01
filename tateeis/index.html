@@ -457,7 +457,7 @@ class Car {
     if (this === me) { if (gas > .5 && !this.gasWas && sp < 3 && !dead) this.lt = 2.6; this.gasWas = gas > .2; if (this.lt > 0) { this.lt -= dt; if (gas < .3) this.lt = 0; } const ln = this.lt > 0 ? Math.min(1, this.lt / .5) * (1 - sstep(10.5, 15.5, Math.hypot(this.v.x, this.v.z))) : 0; this.ln = (this.ln || 0) + (ln - (this.ln || 0)) * Math.min(1, dt * (ln > (this.ln || 0) ? 25 : 5)); } const LN = this.ln || 0;
     const sf = surfAt(this.pos.x, this.pos.z, this.sf); const pow = (dead ? .6 : 1) * 520000 * S.a * (this.pw || 1) * (.55 + .45 * this.health / 100), drive = gas === 0 ? 0 : Math.sign(gas) * Math.min((19500 + LN * 3500) * S.a, pow / Math.max(sp, 4)) * Math.abs(gas) * (gas < 0 ? .6 : 1) * (1 - sstep(51 * S.v * sf.top * (this.tb || 1), 55 * S.v * sf.top * (this.tb || 1), sp)); let on = 0;
     /* زحف الرمل: تماسك الخلف يخف تدريجياً مع السرعة واللفة، ويرجع بنعومة إذا عدّلت الدركسون */
-    const slW = sstep(9, 19, sp) * Math.min(1, Math.abs(I.steer) * 1.3) * (this === me ? 1 : .45); this.sl = (this.sl || 0) + (slW - (this.sl || 0)) * Math.min(1, dt * (slW > (this.sl || 0) ? 5 : 2.6));
+    const slW = sstep(6, 14, sp) * Math.min(1, Math.abs(I.steer) * 1.3) * (this === me ? 1 : .3); this.sl = (this.sl || 0) + (slW - (this.sl || 0)) * Math.min(1, dt * (slW > (this.sl || 0) ? 5 : 2.6));
     for (let k = 0; k < 4; k++) {
       const w = this.wh[k], A = _a.copy(w.at).applyQuaternion(this.q), ax = A.x + this.pos.x, ay = A.y + this.pos.y, az = A.z + this.pos.z;
       const gx = ax - this.Uq.x * REST, gz = az - this.Uq.z * REST, h = hAt(gx, gz) - .035; _n.set(-G.x, 1, -G.z).normalize(); const un = this.Uq.dot(_n); w.on = false; let c = 0;
@@ -466,7 +466,7 @@ class Car {
         w.on = true; on++; c = Math.min(c, .62); const r = _r.copy(A).addScaledVector(this.Uq, -(REST + WR - c)); w.p.copy(r).add(this.pos); const v = this.velAt(r, _b), vn = v.dot(_n);
         let Nf = KS * c + (c > .3 ? (c - .3) * 150000 : 0) - KD * vn; Nf = clamp(Nf, 0, 42000); w.N = Nf;
         const st = k < 2 ? -this.steer : 0, fw = _f.copy(this.D).multiplyScalar(Math.cos(st)).addScaledVector(this.R, Math.sin(st)); fw.addScaledVector(_n, -fw.dot(_n)).normalize(); const sd = _u.copy(_n).cross(fw);
-        const vl = v.dot(fw), vs = v.dot(sd), rear = k > 1, mu = (rear ? .74 : .82) * S.g * sf.mu * (rear && I.hand ? .5 : 1) * (1 - this.sl * (rear ? .29 : .05)) * (I.hand ? 1 : 1 + .22 * (1 - Math.min(1, Math.abs(I.steer) * 2.5)));
+        const vl = v.dot(fw), vs = v.dot(sd), rear = k > 1, mu = (rear ? .74 : .82) * S.g * sf.mu * (rear && I.hand ? .5 : 1) * (1 - this.sl * (rear ? .44 : .04)) * (I.hand ? 1 : 1 + .22 * (1 - Math.min(1, Math.abs(I.steer) * 2.5)));
         let fx = drive / 4 - vl * 9 - clamp(vl * 400, -1, 1) * Nf * .035 * sf.roll * clamp(Math.abs(vl), 0, 1); if (br || (rear && I.hand)) fx -= clamp(vl * 1500, -1, 1) * Nf * (br ? .62 : .5);
         if (!gas && Math.abs(vl) < 1.2) fx -= vl * 2600;
         let fy = -vs * Math.min(5200, 1400 + Nf * .9); const lim = mu * Nf, mag = Math.hypot(fx / 1.6, fy); w.slip = Math.max(mag > lim && lim > 0 ? Math.min((mag / lim - 1) * .6, 1) : 0, Math.min(Math.abs(vs) * .11, 1)); if (LN > .02 && rear) { fy = clamp(fy, -lim, lim) * (1 - LN * .8); fx = Math.min(fx, lim * 1.35); w.slip = Math.max(w.slip, LN); } else if (mag > lim) { const s = lim / mag; fx *= s; fy *= s; }
@@ -479,7 +479,7 @@ class Car {
     if (on < 4 && this.Uq.y > -.5) { hAt(this.pos.x, this.pos.z); _n.set(-G.x, 1, -G.z).normalize(); const q = 1 - this.Uq.dot(_n); if (q > .1 && this.pos.y - G.h < 2.6) { _a.copy(this.Uq).cross(_n).normalize(); this.w.addScaledVector(_a, Math.min(q * 2.5, 1) * (S.tq < 1 ? 24 : 13) * dt); this.w.addScaledVector(this.D, -this.w.dot(this.D) * 2.5 * dt); } } // ثبات ضد الانقلاب
     if (LN > .02 && on > 1) this.T.addScaledVector(this.Uq, (-I.steer * 3900 - this.w.dot(this.Uq) * 1500) * LN * S.tq);
     if (on > 1 && vF > 5 && LN < .1 && !I.hand && Math.abs(I.steer) < .25) this.T.addScaledVector(this.Uq, clamp(Math.atan2(this.v.dot(this.R), vF), -.35, .35) * 16000 * S.tq - this.w.dot(this.Uq) * 1500 * S.tq);
-    if (on > 1 && (vF > 5 || LN > .05 && sp > 1)) { const be = Math.atan2(this.v.dot(this.R), vF), ex = Math.abs(be) - (I.hand ? .75 : .25 + LN * .42); if (ex > 0) this.T.addScaledVector(this.Uq, Math.sign(be) * Math.min(ex, .5) * (30000 + LN * 26000) * S.tq - this.w.dot(this.Uq) * 2200 * S.tq); } // يمنع اللف حول النفس
+    if (on > 1 && (vF > 5 || LN > .05 && sp > 1)) { const be = Math.atan2(this.v.dot(this.R), vF), ex = Math.abs(be) - (I.hand ? .85 : this === me ? .25 + Math.abs(I.steer) * .27 + LN * .2 : .25 + LN * .42); if (ex > 0) this.T.addScaledVector(this.Uq, Math.sign(be) * Math.min(ex, .5) * (30000 + LN * 26000) * S.tq - this.w.dot(this.Uq) * 2200 * S.tq); } // يمنع اللف حول النفس
     for (const p of S.hard) { const r = _r.copy(p).applyQuaternion(this.q), x = r.x + this.pos.x, y = r.y + this.pos.y, z = r.z + this.pos.z; if (y > this.pos.y + 1.5) continue; const pen = hAt(x, z) - y; if (pen > 0) { _n.set(-G.x, 1, -G.z).normalize(); const v = this.velAt(r, _b), vn = v.dot(_n); if (vn < -6.5) this.damage(p, (-vn - 6) * 1.1, _n); let f = clamp(pen * 90000 - vn * 5200, 0, 60000); const t = _f.copy(v).addScaledVector(_n, -vn), tl = t.length(); t.multiplyScalar(-Math.min(f * .55, tl * 2600) / (tl + 1e-3)).addScaledVector(_n, f); this.force(t, r); this.scrape = Math.min(tl, 12); } }
     this.v.addScaledVector(this.F, dt / MASS); this.w.addScaledVector(this.invI(this.T), dt);
     if (!on) { this.air += dt; 
@@ -533,7 +533,7 @@ function stepDebris(dt) { for (let i = debris.length; i--;) { const d = debris[i
 const WX = (x, zf, zr) => [[x, zf], [-x, zf], [x, zr], [-x, zr]];
 const FLEET = {
   hilux: { n: 'وانيت', d: 'متوازن لكل شيء', w: WX(.76, ZF, ZR), r: WR, com: COM, L: 2.45, W: .86, H: 1.8, v: 1, a: 1, g: 1 },
-  atv: { n: 'دباب صحراوي', d: 'خفيف وسريع باللفات', w: WX(.47, .64, -.64), r: .29, com: .56, L: 1.0, W: .56, H: 1.45, v: 1.02, a: 1.16, g: 1.06, sr: .55, inv: [3.4, 3.2, 2.5], tq: .32, cam: .66, tw: .3 },
+  atv: { n: 'دباب صحراوي', d: 'خفيف وسريع باللفات', w: WX(.47, .64, -.64), r: .29, com: .45, L: 1.0, W: .56, H: 1.45, v: 1.02, a: 1.16, g: 1, sr: .55, inv: [3.4, 3.2, 2.5], tq: .32, cam: .66, tw: .3 },
   jeep: { n: 'جيب بر', d: 'أقوى تماسك', w: WX(.912, 1.395, -1.33), r: .521, com: .9, L: 2.2, W: 1.0, H: 2.25, v: .97, a: 1, g: 1.08, file: 1, bar: [2.3, .28] },
   suv: { n: 'صالون', d: 'ثابت ومريح', w: WX(.841, 1.497, -1.4), r: .46, com: .84, L: 2.47, W: .98, H: 2.03, v: 1.02, a: .98, g: 1.02, file: 1, bar: [2.03, .55] },
   suvB: { n: 'صالون بري', d: 'ثقيل وقوي', w: WX(.908, 1.541, -1.39), r: .473, com: .88, L: 2.47, W: 1.0, H: 2.15, v: 1, a: 1.03, g: 1.03, file: 1, bar: [2.14, .5] },
@@ -806,9 +806,10 @@ function buildRace() {
 const grid = [[2.7, -17], [-2.9, -14.5], [8.2, -14], [-8.4, -13.5]];
 const remain = c => c.fin ? -(1e4 - c.fin) : RC.path ? Math.max(0, (RC.path.i1 - (c.pi || 0)) * 2) : Math.abs(gl(RC.F, c.pos.x, c.pos.z, _gl).z);
 /* تقدّم السيارة على طريق الرالي: أقرب نقطة قدامها، وما يُحسب القص الطويل */
-function pathStep(c, dt) { const P = RC.path.P; let b = c.pi || 0, bd = 1e9; for (let i = Math.max(0, b - 12); i <= Math.min(P.length - 1, b + 26); i++) { const d = (P[i].x - c.pos.x) ** 2 + (P[i].z - c.pos.z) ** 2; if (d < bd) { bd = d; b = i; } } c.pi = b; c.pd = Math.sqrt(bd); c.lost = c.pd > 30 ? (c.lost || 0) + dt : 0; if (c.lost > 3 && !c.net && !c.fin) { c.lost = 0; backToRoad(c); if (c === me) toast('رجّعناك للطريق'); } }
+function pathStep(c, dt) { const P = RC.path.P; let b = c.pi || 0, bd = 1e9; for (let i = Math.max(0, b - 12); i <= Math.min(P.length - 1, b + 26); i++) { const d = (P[i].x - c.pos.x) ** 2 + (P[i].z - c.pos.z) ** 2; if (d < bd) { bd = d; b = i; } } c.pi = b; c.pd = Math.sqrt(bd); c.lost = c.pd > 30 ? (c.lost || 0) + dt : 0; if (c.lost > 3 && !c.net && !c.fin) { c.lost = 0; backToRoad(c); if (c === me) toast('رجّعناك للطريق'); }
+  if (c !== me && !c.net && RC.on && playing && !(RC.go > 0) && !c.fin) { if (b > (c.pm || 0)) { c.pm = b; c.pmT = 0; } else if ((c.pmT = (c.pmT || 0) + dt) > 6) { c.pmT = 0; c.pi = c.pm; backToRoad(c); } } }
 function backToRoad(c) { const p = RC.path.P[c.pi]; c.place(p.x, p.z, p.yaw); if (c === me) cv.init = false; }
-function lineUp(fwd = 0) { for (const c of allCars) { c.repair(); const [x, z] = gw(RC.S, grid[c.gi ?? c.i][0], grid[c.gi ?? c.i][1] + fwd); c.wi = 0; c.fin = 0; c.lz = -9; c.lt = c.ln = 0; c.gasWas = false; c.place(x, z, RC.S.yaw); if (RC.path) { c.pi = RC.path.i0 - 10; c.lost = 0; } } setWp(); }
+function lineUp(fwd = 0) { for (const c of allCars) { c.repair(); const [x, z] = gw(RC.S, grid[c.gi ?? c.i][0], grid[c.gi ?? c.i][1] + fwd); c.wi = 0; c.fin = 0; c.lz = -9; c.lt = c.ln = 0; c.gasWas = false; c.place(x, z, RC.S.yaw); if (RC.path) { c.pi = RC.path.i0 - 10; c.lost = c.pm = c.pmT = 0; } } setWp(); }
 function setWp() { const w = RC.wp[Math.min(me.wi, RC.wp.length - 1)]; flag.visible = !w.end && !RC.path; flag.position.set(w.x, hAt(w.x, w.z) - .2, w.z); }
 function startRace() { RC.on = true; RC.t = 0; RC.go = 3.999; RC.list = []; RC.cheer = .8; RC.said = 4; lineUp(); cv.init = false; $('res').hidden = true; DU.p.length = 0; }
 function party(g) { conf.visible = true; conf.p = Array.from({ length: 220 }, (_, i) => { const s = i % 2 ? 1 : -1, [x, z] = gw(g, s * HALF, rnd(-1, 1)); const k = rnd(3, 9), cs = Math.cos(g.yaw), sn = Math.sin(g.yaw); return { x, y: g.grp.position.y + 5, z, vx: -s * k * cs, vz: s * k * sn + rnd(-2, 2), vy: rnd(3, 9), r: rnd(6), w: rnd(3, 12) }; }); conf.t = 0; }
@@ -826,7 +827,7 @@ function updateRace(dt) {
   RC.t += dt;
   for (const c of allCars) { if (c.fin || c.net) continue; const w = RC.wp[c.wi]; gl(RC.F, c.pos.x, c.pos.z, _gl); if (RC.path && remain(c) > 90) { c.lz = -1; continue; }
     if (!w.end && _gl.z > w.lz + (c === me ? 30 : -15)) { c.wi++; if (c === me) setWp(); continue; }
-    if (w.end) { if (c.lz < 0 && _gl.z >= 0 && Math.abs(_gl.x) < HALF + 1) { c.fin = RC.t; c.wi++; RC.list.push(c); RC.list.sort((a, b) => a.fin - b.fin); netDone(c); finished(c); } } else if (Math.hypot(w.x - c.pos.x, w.z - c.pos.z) < (c === me ? 24 : 18)) { c.wi++; if (c === me) { setWp(); add(150, 'راية الطريق'); chime([660, 990]); } }
+    if (w.end) { if (c.lz < 0 && _gl.z >= 0 && Math.abs(_gl.x) < 45) { c.fin = RC.t; c.wi++; RC.list.push(c); RC.list.sort((a, b) => a.fin - b.fin); netDone(c); finished(c); } } else if (Math.hypot(w.x - c.pos.x, w.z - c.pos.z) < (c === me ? 24 : 18)) { c.wi++; if (c === me) { setWp(); add(150, 'راية الطريق'); chime([660, 990]); } }
     c.lz = _gl.z; }
 }
 const _eu = new THREE.Euler(), fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
@@ -972,7 +973,7 @@ const ST = { score: 0, flags: 0, best: +load('best') || 0, drift: 0, low: 1e9, h
 let toastT = 0; function toast(m, c = '') { const e = $('toast'); e.textContent = m; e.className = 'show ' + c; toastT = 2.1; }
 function add(n, m) { ST.score += n; if (ST.score > ST.best) { ST.best = ST.score; save('best', ST.best); } toast(`${m}  +${n}`); }
 function stunts(dt) { if (!playing || RC.on && (RC.go > 0 || me.fin)) return; if (!me.on) ST.airT += dt; else { if (ST.airT > .7 && me.Uq.y > .5) add(Math.round(ST.airT * 100), `طيران ${ST.airT.toFixed(1)} ث`); ST.airT = 0; }
-  const sl = Math.abs(me.v.dot(me.R)), sp = me.v.length(); if (me.on > 2 && sp > 7 && sl > Math.max(4, sp * .44)) ST.drift += dt * sl; else if (ST.drift > 0) { ST.drift -= dt * 9; if (ST.drift <= 0 || sp < 4) ST.drift = 0; } if (ST.drift > 9 && (sl < 2)) { add(Math.round(ST.drift * 9), 'تفحيط'); ST.drift = 0; }
+  const sl = Math.abs(me.v.dot(me.R)), sp = me.v.length(); if (me.on > 2 && sp > 7 && sl > Math.max(4, sp * .6)) ST.drift += dt * sl; else if (ST.drift > 0) { ST.drift -= dt * 9; if (ST.drift <= 0 || sp < 4) ST.drift = 0; } if (ST.drift > 9 && (sl < 2)) { add(Math.round(ST.drift * 9), 'تفحيط'); ST.drift = 0; }
   const y = me.pos.y; if (y < ST.low || y < ST.hi - 7) { if (y < ST.hi - 7) ST.hi = y; ST.low = y; } ST.hi = Math.max(ST.hi, y); if (ST.hi - ST.low > 15 && y < ST.hi - 1.2 && me.on) { add(Math.round((ST.hi - ST.low) * 10), 'طلّعت الطعس'); ST.low = y; ST.hi = y; }
   if (!RC.on && Math.hypot(me.pos.x - flag.position.x, me.pos.z - flag.position.z) < 10) { ST.flags++; add(500, 'وصلت الراية أول'); chime(); nextFlag(); } }
 function flip() { if (!playing) return; const y = me.Uq.y > .1 ? Math.atan2(me.D.x, me.D.z) : cv.yaw; me.place(me.pos.x, me.pos.z, y); upT = 0; }
